@@ -1,0 +1,90 @@
+{
+  "profile": {
+    "Id": 1,
+    "FullName": "Nguyễn Đình Nhật Huy",
+    "Headline": "Full-Stack .NET & Software Developer",
+    "Bio": "I build production-grade web systems with ASP.NET MVC, Entity Framework and SQL Server — obsessing over clean data models and interfaces that feel effortless. Currently focused on scalable .NET architectures and pragmatic, dark-mode-first UI.",
+    "Location": "Ho Chi Minh City, Vietnam",
+    "AvailabilityStatus": true,
+    "StatusText": "Open to full-time & contract roles",
+    "Email": "nhatthuy.dev@gmail.com",
+    "GithubUrl": "https://github.com/nhatthuy-dev",
+    "LinkedinUrl": "https://linkedin.com/in/nhatthuy-dev",
+    "SoundCloudUrl": "https://soundcloud.com/forss/flickermood"
+  },
+  "skills": [
+    { "Id": 1, "Name": "C#", "Category": "Backend", "DisplayOrder": 0, "IsVisible": true },
+    { "Id": 2, "Name": "ASP.NET MVC 5", "Category": "Backend", "DisplayOrder": 1, "IsVisible": true },
+    { "Id": 3, "Name": "Entity Framework 6", "Category": "Backend", "DisplayOrder": 2, "IsVisible": true },
+    { "Id": 4, "Name": "Web API", "Category": "Backend", "DisplayOrder": 3, "IsVisible": true },
+    { "Id": 5, "Name": "SQL Server", "Category": "Database", "DisplayOrder": 4, "IsVisible": true },
+    { "Id": 6, "Name": "T-SQL / SSMS", "Category": "Database", "DisplayOrder": 5, "IsVisible": true },
+    { "Id": 7, "Name": "HTML5", "Category": "Frontend", "DisplayOrder": 6, "IsVisible": true },
+    { "Id": 8, "Name": "CSS3", "Category": "Frontend", "DisplayOrder": 7, "IsVisible": true },
+    { "Id": 9, "Name": "Tailwind CSS", "Category": "Frontend", "DisplayOrder": 8, "IsVisible": true },
+    { "Id": 10, "Name": "JavaScript (ES6+)", "Category": "Frontend", "DisplayOrder": 9, "IsVisible": true },
+    { "Id": 11, "Name": "Git & GitHub", "Category": "Tools", "DisplayOrder": 10, "IsVisible": true },
+    { "Id": 12, "Name": "Visual Studio", "Category": "Tools", "DisplayOrder": 11, "IsVisible": true }
+  ],
+  "projects": [
+    {
+      "Id": 1,
+      "Title": "SpringFlower — ASP.NET MVC 5 E-Commerce Platform",
+      "Slug": "springflower-ecommerce",
+      "ShortDescription": "Full-stack flower commerce platform with catalog, cart, checkout, order tracking and an admin back-office. Built on a normalized SQL Server schema with EF6 Code First.",
+      "TechStack": "C#, ASP.NET MVC 5, Entity Framework 6, SQL Server, Tailwind CSS, JavaScript",
+      "LiveDemoUrl": "https://springflower.demo.nhatthuy.dev",
+      "GithubUrl": "https://github.com/nhatthuy-dev/springflower",
+      "IsFeatured": true,
+      "DisplayOrder": 1
+    },
+    {
+      "Id": 2,
+      "Title": "InventorySync — Warehouse API",
+      "Slug": "inventory-sync-api",
+      "ShortDescription": "RESTful inventory service with role-based access, optimistic concurrency and scheduled reconciliation jobs.",
+      "TechStack": "C#, Web API 2, EF6, SQL Server, Serilog",
+      "LiveDemoUrl": "",
+      "GithubUrl": "https://github.com/nhatthuy-dev/inventorysync",
+      "IsFeatured": false,
+      "DisplayOrder": 2
+    },
+    {
+      "Id": 3,
+      "Title": "DevMetrics — Engineering Dashboard",
+      "Slug": "devmetrics",
+      "ShortDescription": "Lightweight analytics dashboard that aggregates GitHub + CI signals into a single monochrome ops view.",
+      "TechStack": "C#, ASP.NET MVC 5, SQL Server, Tailwind CSS, Chart.js",
+      "LiveDemoUrl": "",
+      "GithubUrl": "https://github.com/nhatthuy-dev/devmetrics",
+      "IsFeatured": false,
+      "DisplayOrder": 3
+    }
+  ],
+  "experiences": [
+    {
+      "Id": 1,
+      "Period": "2025 — Present",
+      "RoleOrDegree": "Full-Stack .NET Developer",
+      "Organization": "Freelance / Contract",
+      "Description": "Designing and shipping ASP.NET MVC and EF6 systems for SMB clients — from schema design in SSMS to Tailwind-based admin dashboards.",
+      "DisplayOrder": 1
+    },
+    {
+      "Id": 2,
+      "Period": "2023 — 2025",
+      "RoleOrDegree": "Software Engineering Intern → Junior Developer",
+      "Organization": "Ho Chi Minh City",
+      "Description": "Maintained legacy .NET Framework applications, optimized T-SQL stored procedures and migrated ad-hoc reports into a unified dashboard.",
+      "DisplayOrder": 2
+    },
+    {
+      "Id": 3,
+      "Period": "2019 — 2023",
+      "RoleOrDegree": "B.Eng. in Software Engineering",
+      "Organization": "University of Information Technology",
+      "Description": "Focused on database systems, software architecture and web application development.",
+      "DisplayOrder": 3
+    }
+  ]
+}

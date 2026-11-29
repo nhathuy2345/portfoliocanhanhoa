@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/tailwind.css" />
+    <style>
+        html, body { background-color: #0A0A0C; }
+        .card { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.10); }
+        .pill { font-family: 'JetBrains Mono', monospace; }
+        .inp {
+            width: 100%; border-radius: .5rem; border: 1px solid rgba(255,255,255,.10);
+            background: rgba(255,255,255,.02); padding: .625rem .75rem; font-size: .875rem; color: #F4F4F5; outline: none;
+        }
+        .inp:focus { border-color: rgba(16,185,129,.5); box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
+        .lbl { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #71717A; margin-bottom: .375rem; }
+    </style>
+</head>
+<body class="bg-ink text-zinc-100 font-sans antialiased">
+
+    <!-- ────────────────────────────── LOGIN SCREEN -->
+    <div id="login-view" class="flex min-h-screen items-center justify-center px-6">
+        <div class="w-full max-w-sm">
+            <div class="mb-8 text-center">
+                <p class="font-mono text-sm text-zinc-100">NĐNH<span class="text-accent">.</span></p>
+                <h1 class="mt-3 text-xl font-bold tracking-tight">Admin access</h1>
+                <p class="mt-1 font-mono text-[11px] uppercase tracking-widest text-zinc-600">Cloudflare Pages Admin</p>
+            </div>
+            <div class="card rounded-2xl p-7">
+                <div id="login-err" class="mb-5 hidden rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400"></div>
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label class="lbl">Username</label>
+                        <input name="username" value="admin" required autocomplete="username" class="inp" />
+                    </div>
+                    <div>
+                        <label class="lbl">Password</label>
+                        <input name="password" type="password" required autocomplete="current-password" class="inp" />
+                    </div>
+                    <button type="submit" class="w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-emerald-400">
+                        Sign in
+                    </button>
+                </form>
+            </div>
+            <a href="/" class="mt-6 block text-center font-mono text-[11px] text-zinc-600 transition hover:text-accent">← Back to portfolio</a>
+        </div>
+    </div>
+
+    <!-- ────────────────────────────── ADMIN SHELL -->
+    <div id="admin-view" class="hidden min-h-screen">
+        <aside class="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-white/10 bg-ink/70 backdrop-blur-md lg:flex">
+            <div class="flex h-16 items-center border-b border-white/10 px-6">
+                <span class="font-mono text-sm text-zinc-100">NĐNH<span class="text-accent">.</span> <span class="text-zinc-600">admin</span></span>
+            </div>
+            <nav class="flex-1 space-y-1 py-4 text-sm" id="sidebar-nav">
+                <button data-tab="dashboard" class="tab-btn flex w-full items-center gap-3 border-l-2 border-accent bg-white/[0.06] px-5 py-2.5 text-left text-white transition">
+                    <i data-lucide="layout-dashboard" class="h-4 w-4"></i> Dashboard
+                </button>
+                <button data-tab="profile" class="tab-btn flex w-full items-center gap-3 border-l-2 border-transparent px-5 py-2.5 text-left text-zinc-400 transition hover:bg-white/[0.03] hover:text-white">
+                    <i data-lucide="user-cog" class="h-4 w-4"></i> Profile &amp; Music
+                </button>
+                <button data-tab="projects" class="tab-btn flex w-full items-center gap-3 border-l-2 border-transparent px-5 py-2.5 text-left text-zinc-400 transition hover:bg-white/[0.03] hover:text-white">
+                    <i data-lucide="folder-kanban" class="h-4 w-4"></i> Projects
+                </button>
+                <button data-tab="skills" class="tab-btn flex w-full items-center gap-3 border-l-2 border-transparent px-5 py-2.5 text-left text-zinc-400 transition hover:bg-white/[0.03] hover:text-white">
+                    <i data-lucide="list-tree" class="h-4 w-4"></i> Skills &amp; Timeline
+                </button>
+                <button data-tab="inbox" class="tab-btn flex w-full items-center gap-3 border-l-2 border-transparent px-5 py-2.5 text-left text-zinc-400 transition hover:bg-white/[0.03] hover:text-white">
+                    <i data-lucide="inbox" class="h-4 w-4"></i> Inbox
+                </button>
+            </nav>
+            <div class="border-t border-white/10 p-5">
+                <button id="logout-btn" class="flex w-full items-center gap-3 text-xs text-zinc-500 transition hover:text-red-400">
+                    <i data-lucide="log-out" class="h-4 w-4"></i> Sign out
+                </button>
+            </div>
+        </aside>
+
+        <div class="flex w-full flex-col lg:pl-60">
+            <header class="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-white/10 bg-ink/80 px-6 backdrop-blur-md">
+                <div class="flex items-center gap-3">
+                    <h1 id="page-title" class="text-sm font-semibold tracking-tight text-zinc-200">Dashboard</h1>
+                    <div class="flex gap-1 lg:hidden">
+                        <button data-tab="dashboard" class="tab-btn-m rounded border border-white/10 px-2 py-1 text-[11px]">Stats</button>
+                        <button data-tab="profile" class="tab-btn-m rounded border border-white/10 px-2 py-1 text-[11px]">Profile</button>
+                        <button data-tab="projects" class="tab-btn-m rounded border border-white/10 px-2 py-1 text-[11px]">Projects</button>
+                        <button data-tab="skills" class="tab-btn-m rounded border border-white/10 px-2 py-1 text-[11px]">Skills</button>
+                        <button data-tab="inbox" class="tab-btn-m rounded border border-white/10 px-2 py-1 text-[11px]">Inbox</button>
+                    </div>
+                </div>
+                <a href="/" target="_blank" class="pill flex items-center gap-2 rounded-lg border border-white/10 px-3 py-1.5 text-[11px] text-zinc-400 transition hover:border-accent/40 hover:text-accent">
+                    View Live Site ↗
+                </a>
+            </header>
+
+            <main class="flex-1 p-6 lg:p-8">
+                <div id="d1-warning" class="mb-6 hidden rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-200">
+                    <p class="font-semibold">Chưa gắn Cloudflare D1 Database (Binding: <code>DB</code>)</p>
+                    <p class="mt-1 text-xs text-amber-200/80">Trang chủ vẫn chạy bình thường bằng dữ liệu mặc định, nhưng để lưu thay đổi từ Admin bạn hãy vào <strong>Cloudflare Dashboard → Pages → Settings → Functions → D1 database bindings</strong>, thêm biến <code>DB</code> trỏ tới D1 database của bạn rồi Redeploy.</p>
+                </div>
+
+                <!-- TAB: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-panel space-y-6">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <div class="card rounded-2xl p-6">
+                            <p class="lbl">Total Projects</p>
+                            <p id="stat-projects" class="text-3xl font-extrabold text-zinc-50">0</p>
+                        </div>
+                        <div class="card rounded-2xl p-6">
+                            <p class="lbl">Active Skills</p>
+                            <p id="stat-skills" class="text-3xl font-extrabold text-zinc-50">0</p>
+                        </div>
+                        <div class="card rounded-2xl p-6">
+                            <p class="lbl">Unread Messages</p>
+                            <p id="stat-unread" class="text-3xl font-extrabold text-accent">0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: PROFILE & SOUNDCLOUD -->
+                <section id="tab-profile" class="tab-panel hidden">
+                    <div class="card max-w-4xl rounded-2xl p-8">
+                        <form id="profile-form" class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                            <div class="sm:col-span-2"><label class="lbl">Full Name</label><input name="FullName" required class="inp" /></div>
+                            <div class="sm:col-span-2"><label class="lbl">Headline</label><input name="Headline" class="inp" /></div>
+                            <div class="sm:col-span-2"><label class="lbl">Bio</label><textarea name="Bio" rows="4" class="inp resize-none"></textarea></div>
+                            <div><label class="lbl">Location</label><input name="Location" class="inp" /></div>
+                            <div><label class="lbl">Email</label><input name="Email" type="email" class="inp" /></div>
+                            <div><label class="lbl">GitHub URL</label><input name="GithubUrl" class="inp" /></div>
+                            <div><label class="lbl">LinkedIn URL</label><input name="LinkedinUrl" class="inp" /></div>
+                            <div class="sm:col-span-2">
+                                <label class="lbl">SoundCloud Music URL (Track hoặc Playlist)</label>
+                                <input name="SoundCloudUrl" class="inp" placeholder="https://soundcloud.com/artist/track-or-playlist" />
+                                <p class="mt-1.5 text-[11px] text-zinc-500">Dán link bài hát hoặc playlist SoundCloud để phát trên trang chủ. Để trống để tắt.</p>
+                            </div>
+                            <div class="sm:col-span-2"><label class="lbl">Status Text</label><input name="StatusText" class="inp" /></div>
+                            <div class="sm:col-span-2 flex items-center gap-3 border-t border-white/10 pt-4">
+                                <input type="checkbox" name="AvailabilityStatus" id="chk-avail" class="h-5 w-5 rounded border-white/20 bg-white/5 accent-accent" />
+                                <label for="chk-avail" class="text-sm text-zinc-300">Available for work</label>
+                            </div>
+                            <div class="sm:col-span-2 flex justify-end">
+                                <button type="submit" class="rounded-lg bg-accent px-6 py-2.5 text-sm font-semibold text-ink transition hover:bg-emerald-400">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- TAB: PROJECTS -->
+                <section id="tab-projects" class="tab-panel hidden space-y-6">
+                    <div class="card max-w-4xl rounded-2xl p-6">
+                        <h2 class="mb-4 text-sm font-semibold text-zinc-200">Add / Edit Project</h2>
+                        <form id="project-form" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <input type="hidden" name="Id" value="0" />
+                            <div><label class="lbl">Title</label><input name="Title" required class="inp" /></div>
+                            <div><label class="lbl">Slug (optional)</label><input name="Slug" class="inp" /></div>
+                            <div class="sm:col-span-2"><label class="lbl">Short Description</label><textarea name="ShortDescription" rows="2" class="inp resize-none"></textarea></div>
+                            <div class="sm:col-span-2"><label class="lbl">Tech Stack (comma-separated)</label><input name="TechStack" class="inp" /></div>
+                            <div><label class="lbl">Live Demo URL</label><input name="LiveDemoUrl" class="inp" /></div>
+                            <div><label class="lbl">GitHub URL</label><input name="GithubUrl" class="inp" /></div>
+                            <div><label class="lbl">Display Order</label><input name="DisplayOrder" type="number" value="0" class="inp" /></div>
+                            <div class="flex items-center gap-2 pt-5">
+                                <input type="checkbox" name="IsFeatured" id="chk-feat" class="h-4 w-4 accent-accent" />
+                                <label for="chk-feat" class="text-sm text-zinc-300">Featured Project</label>
+                            </div>
+                            <div class="sm:col-span-2 flex justify-end gap-2">
+                                <button type="button" id="proj-reset" class="rounded-lg border border-white/10 px-4 py-2 text-xs text-zinc-400 hover:text-white">Reset</button>
+                                <button type="submit" class="rounded-lg bg-accent px-5 py-2 text-xs font-semibold text-ink hover:bg-emerald-400">Save Project</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="admin-projects-list" class="max-w-4xl space-y-3"></div>
+                </section>
+
+                <!-- TAB: SKILLS & TIMELINE -->
+                <section id="tab-skills" class="tab-panel hidden space-y-8 max-w-4xl">
+                    <div class="card rounded-2xl p-6">
+                        <h2 class="mb-4 text-sm font-semibold text-zinc-200">Add Skill</h2>
+                        <form id="skill-form" class="grid grid-cols-1 gap-4 sm:grid-cols-4">
+                            <div><label class="lbl">Name</label><input name="Name" required class="inp" /></div>
+                            <div>
+                                <label class="lbl">Category</label>
+                                <select name="Category" class="inp bg-ink">
+                                    <option>Backend</option><option>Frontend</option><option>Database</option><option>Tools</option>
+                                </select>
+                            </div>
+                            <div><label class="lbl">Order</label><input name="DisplayOrder" type="number" value="0" class="inp" /></div>
+                            <div class="flex items-end"><button type="submit" class="w-full rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-ink">Add Skill</button></div>
+                        </form>
+                        <div id="admin-skills-list" class="mt-5 flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div class="card rounded-2xl p-6">
+                        <h2 class="mb-4 text-sm font-semibold text-zinc-200">Add Experience / Education</h2>
+                        <form id="exp-form" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div><label class="lbl">Period</label><input name="Period" required placeholder="2025 — Present" class="inp" /></div>
+                            <div><label class="lbl">Role / Degree</label><input name="RoleOrDegree" required class="inp" /></div>
+                            <div><label class="lbl">Organization</label><input name="Organization" class="inp" /></div>
+                            <div><label class="lbl">Order</label><input name="DisplayOrder" type="number" value="0" class="inp" /></div>
+                            <div class="sm:col-span-2"><label class="lbl">Description</label><textarea name="Description" rows="2" class="inp"></textarea></div>
+                            <div class="sm:col-span-2 flex justify-end"><button type="submit" class="rounded-lg bg-accent px-5 py-2 text-xs font-semibold text-ink">Add Entry</button></div>
+                        </form>
+                        <div id="admin-exp-list" class="mt-5 space-y-3"></div>
+                    </div>
+                </section>
+
+                <!-- TAB: INBOX -->
+                <section id="tab-inbox" class="tab-panel hidden max-w-4xl space-y-3"></section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="pill pointer-events-none fixed bottom-6 right-6 z-[60] translate-y-4 rounded-lg border border-accent/30 bg-[#0f1512] px-4 py-2.5 text-xs text-accent opacity-0 transition-all duration-300"></div>
+
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script>
+    lucide.createIcons();
+    var state = null;
+
+    function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function toast(msg, isErr) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'pill pointer-events-none fixed bottom-6 right-6 z-[60] translate-y-0 rounded-lg px-4 py-2.5 text-xs opacity-100 transition-all duration-300 '
+            + (isErr ? 'border border-red-500/40 bg-[#1a0f0f] text-red-400' : 'border border-accent/30 bg-[#0f1512] text-accent');
+        clearTimeout(window.__t);
+        window.__t = setTimeout(function () { el.classList.add('opacity-0', 'translate-y-4'); }, 2200);
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-panel').forEach(function (el) { el.classList.add('hidden'); });
+        document.getElementById('tab-' + tab).classList.remove('hidden');
+        document.querySelectorAll('.tab-btn').forEach(function (b) {
+            var active = b.dataset.tab === tab;
+            b.className = active
+                ? 'tab-btn flex w-full items-center gap-3 border-l-2 border-accent bg-white/[0.06] px-5 py-2.5 text-left text-white transition'
+                : 'tab-btn flex w-full items-center gap-3 border-l-2 border-transparent px-5 py-2.5 text-left text-zinc-400 transition hover:bg-white/[0.03] hover:text-white';
+        });
+        document.getElementById('page-title').textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
+    }
+
+    document.querySelectorAll('.tab-btn, .tab-btn-m').forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+    });
+
+    async function loadAdminData() {
+        var res = await fetch('/api/admin/data');
+        if (res.status === 401) {
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('admin-view').classList.add('hidden');
+            return;
+        }
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+        var data = await res.json();
+        if (data.needsD1) {
+            document.getElementById('d1-warning').classList.remove('hidden');
+            return;
+        }
+        state = data;
+        renderAdmin();
+    }
+
+    function renderAdmin() {
+        var p = state.profile || {};
+        document.getElementById('stat-projects').textContent = (state.projects || []).length;
+        document.getElementById('stat-skills').textContent = (state.skills || []).filter(function (s) { return s.IsVisible; }).length;
+        document.getElementById('stat-unread').textContent = (state.messages || []).filter(function (m) { return !m.IsRead; }).length;
+
+        var pf = document.getElementById('profile-form');
+        ['FullName', 'Headline', 'Bio', 'Location', 'Email', 'GithubUrl', 'LinkedinUrl', 'SoundCloudUrl', 'StatusText'].forEach(function (k) {
+            if (pf.elements[k]) pf.elements[k].value = p[k] || '';
+        });
+        pf.elements['AvailabilityStatus'].checked = Boolean(p.AvailabilityStatus);
+
+        document.getElementById('admin-projects-list').innerHTML = (state.projects || []).map(function (proj) {
+            return '<div class="card flex items-center justify-between gap-4 rounded-xl p-4"><div>'
+                + '<p class="text-sm font-semibold text-zinc-100">' + esc(proj.Title) + (proj.IsFeatured ? ' <span class="text-xs text-accent">(Featured)</span>' : '') + '</p>'
+                + '<p class="text-xs text-zinc-500">' + esc(proj.TechStack) + '</p></div>'
+                + '<div class="flex gap-2">'
+                + '<button onclick="editProject(' + proj.Id + ')" class="rounded border border-white/10 px-2.5 py-1 text-xs text-zinc-300 hover:border-accent/40">Edit</button>'
+                + '<button onclick="delItem(\'project\',' + proj.Id + ')" class="rounded border border-red-500/30 px-2.5 py-1 text-xs text-red-400">Delete</button>'
+                + '</div></div>';
+        }).join('');
+
+        document.getElementById('admin-skills-list').innerHTML = (state.skills || []).map(function (s) {
+            return '<span class="pill inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-300">'
+                + esc(s.Name) + ' <span class="text-zinc-600">(' + esc(s.Category) + ')</span>'
+                + '<button onclick="delItem(\'skill\',' + s.Id + ')" class="text-zinc-500 hover:text-red-400">×</button></span>';
+        }).join('');
+
+        document.getElementById('admin-exp-list').innerHTML = (state.experiences || []).map(function (e) {
+            return '<div class="card flex items-center justify-between gap-4 rounded-xl p-4"><div>'
+                + '<p class="pill text-[11px] text-zinc-500">' + esc(e.Period) + '</p>'
+                + '<p class="text-sm font-semibold text-zinc-100">' + esc(e.RoleOrDegree) + ' — <span class="text-accent">' + esc(e.Organization) + '</span></p></div>'
+                + '<button onclick="delItem(\'experience\',' + e.Id + ')" class="rounded border border-red-500/30 px-2.5 py-1 text-xs text-red-400">Delete</button></div>';
+        }).join('');
+
+        var msgs = state.messages || [];
+        document.getElementById('tab-inbox').innerHTML = msgs.length === 0
+            ? '<div class="card rounded-2xl p-8 text-center text-sm text-zinc-500">No messages yet.</div>'
+            : msgs.map(function (m) {
+                return '<div class="card rounded-xl p-5 ' + (m.IsRead ? 'opacity-70' : 'border-accent/30') + '">'
+                    + '<div class="flex items-start justify-between gap-4"><div>'
+                    + '<p class="text-sm font-semibold text-zinc-100">' + esc(m.Subject) + '</p>'
+                    + '<p class="pill text-xs text-zinc-400">' + esc(m.SenderName) + ' &lt;' + esc(m.SenderEmail) + '&gt;</p></div>'
+                    + '<div class="flex gap-2">'
+                    + '<button onclick="toggleRead(' + m.Id + ',' + (!m.IsRead) + ')" class="rounded border border-white/10 px-2.5 py-1 text-xs text-zinc-300">' + (m.IsRead ? 'Mark unread' : 'Mark read') + '</button>'
+                    + '<button onclick="delItem(\'message\',' + m.Id + ')" class="rounded border border-red-500/30 px-2.5 py-1 text-xs text-red-400">Delete</button>'
+                    + '</div></div>'
+                    + '<p class="mt-3 text-sm text-zinc-300">' + esc(m.Message) + '</p></div>';
+            }).join('');
+    }
+
+    window.editProject = function (id) {
+        var proj = (state.projects || []).find(function (x) { return x.Id === id; });
+        if (!proj) return;
+        var f = document.getElementById('project-form');
+        ['Id', 'Title', 'Slug', 'ShortDescription', 'TechStack', 'LiveDemoUrl', 'GithubUrl', 'DisplayOrder'].forEach(function (k) {
+            f.elements[k].value = proj[k] || '';
+        });
+        f.elements['IsFeatured'].checked = Boolean(proj.IsFeatured);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.delItem = async function (type, id) {
+        if (!confirm('Delete this item?')) return;
+        var res = await fetch('/api/admin/data?type=' + type + '&id=' + id, { method: 'DELETE' });
+        if (res.ok) { toast('Deleted.'); loadAdminData(); } else toast('Failed.', true);
+    };
+
+    window.toggleRead = async function (id, isRead) {
+        var res = await fetch('/api/admin/data', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'message_read', data: { Id: id, IsRead: isRead } })
+        });
+        if (res.ok) loadAdminData();
+    };
+
+    document.getElementById('login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var err = document.getElementById('login-err');
+        err.classList.add('hidden');
+        var payload = Object.fromEntries(new FormData(this).entries());
+        var res = await fetch('/api/admin/login', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        var data = await res.json();
+        if (data.ok) loadAdminData();
+        else { err.textContent = data.error || 'Login failed'; err.classList.remove('hidden'); }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async function () {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        loadAdminData();
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(this).entries());
+        data.AvailabilityStatus = this.elements['AvailabilityStatus'].checked;
+        var res = await fetch('/api/admin/data', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'profile', data: data })
+        });
+        if (res.ok) { toast('Profile & Music saved!'); loadAdminData(); } else toast('Save failed', true);
+    });
+
+    document.getElementById('project-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(this).entries());
+        data.IsFeatured = this.elements['IsFeatured'].checked;
+        var res = await fetch('/api/admin/data', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'project', data: data })
+        });
+        if (res.ok) { toast('Project saved!'); this.reset(); this.elements['Id'].value = '0'; loadAdminData(); } else toast('Save failed', true);
+    });
+
+    document.getElementById('proj-reset').addEventListener('click', function () {
+        var f = document.getElementById('project-form');
+        f.reset(); f.elements['Id'].value = '0';
+    });
+
+    document.getElementById('skill-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(this).entries());
+        data.IsVisible = true;
+        var res = await fetch('/api/admin/data', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'skill', data: data })
+        });
+        if (res.ok) { toast('Skill added!'); this.reset(); loadAdminData(); } else toast('Failed', true);
+    });
+
+    document.getElementById('exp-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(this).entries());
+        var res = await fetch('/api/admin/data', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'experience', data: data })
+        });
+        if (res.ok) { toast('Entry added!'); this.reset(); loadAdminData(); } else toast('Failed', true);
+    });
+
+    loadAdminData();
+    </script>
+</body>
+</html>
