@@ -1,6 +1,6 @@
 # 🚀 Hướng dẫn đưa Portfolio lên Cloudflare Pages (Miễn phí 100%)
 
-Thư mục `cloudflare-pages/` chứa phiên bản tối ưu hoàn toàn cho **Cloudflare Pages**, bao gồm:
+Repository này đã được cấu trúc chuẩn cho **Cloudflare Pages**, bao gồm:
 - Giao diện tĩnh siêu nhanh (`public/index.html`) + **SoundCloud Mini Player**.
 - Trang **Admin** (`public/admin/index.html`) quản lý Profile, Nhạc SoundCloud, Projects, Skills, Timeline và Inbox.
 - **Cloudflare Pages Functions** (`functions/api/...`) + **Cloudflare D1 Database** (SQLite miễn phí).
@@ -12,18 +12,18 @@ Thư mục `cloudflare-pages/` chứa phiên bản tối ưu hoàn toàn cho **C
 ### Bước 1: Đẩy code lên GitHub
 ```powershell
 git add .
-git commit -m "Add Cloudflare Pages version with Admin & SoundCloud"
+git commit -m "Update Cloudflare Pages structure"
 git push
 ```
 
 ### Bước 2: Tạo Project trên Cloudflare Pages
 1. Đăng nhập **[Cloudflare Dashboard](https://dash.cloudflare.com/)** → chọn **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Chọn repository GitHub của bạn.
+2. Chọn repository GitHub `portfoliocanhanhoa` của bạn.
 3. Cấu hình phần **Build settings**:
    - **Framework preset:** `None`
    - **Build command:** *(để trống)*
-   - **Build output directory:** `cloudflare-pages/public`
-   - **Root directory:** `cloudflare-pages` *(nếu đặt Root directory là `cloudflare-pages`, thì Build output directory chỉ cần ghi `public`)*
+   - **Build output directory:** `public`
+   - **Root directory:** *(để trống)*
 4. Bấm **Save and Deploy** → Sau ~30 giây web sẽ chạy tại `https://<ten-project>.pages.dev`!
 
 ---
@@ -46,6 +46,6 @@ Nếu chưa gắn D1, trang chủ vẫn chạy bình thường bằng dữ liệ
 
 ## Cách 2: Deploy nhanh bằng dòng lệnh (không cần GitHub)
 ```powershell
-cd "n:\Portfolio nguyendinhnhathuy\cloudflare-pages"
 npx wrangler pages deploy public
 ```
+*(hoặc `npm run deploy`)*

@@ -15,7 +15,7 @@
             "type": "msedge",
             "request": "launch",
             "name": "Open index.html",
-            "file": "n:\\Portfolio nguyendinhnhathuy\\cloudflare-pages\\public\\index.html"
+            "file": "${workspaceFolder}\\public\\index.html"
         }
     ]
 }

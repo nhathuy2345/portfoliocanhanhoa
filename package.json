@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-nguyendinhnhathuy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio & Admin CMS on Cloudflare Pages + Pages Functions + D1",
+  "scripts": {
+    "dev": "npx wrangler pages dev public",
+    "deploy": "npx wrangler pages deploy public",
+    "check": "npx wrangler pages functions build --outdir .wrangler/build-check"
+  }
+}
