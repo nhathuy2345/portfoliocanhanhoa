@@ -90,6 +90,8 @@ export async function ensureTablesAndSeed(db) {
       Title TEXT NOT NULL,
       Slug TEXT NOT NULL,
       ShortDescription TEXT,
+      DetailedDescription TEXT,
+      Highlights TEXT,
       TechStack TEXT,
       LiveDemoUrl TEXT,
       GithubUrl TEXT,
@@ -124,6 +126,16 @@ export async function ensureTablesAndSeed(db) {
     )`),
   ]);
 
+  // Safe migration for existing D1 tables created before DetailedDescription/Highlights existed
+  const cols = await db.prepare('PRAGMA table_info(Projects)').all();
+  const colNames = new Set((cols.results || []).map((c) => c.name));
+  if (!colNames.has('DetailedDescription')) {
+    await db.prepare('ALTER TABLE Projects ADD COLUMN DetailedDescription TEXT').run();
+  }
+  if (!colNames.has('Highlights')) {
+    await db.prepare('ALTER TABLE Projects ADD COLUMN Highlights TEXT').run();
+  }
+
   const existing = await db.prepare('SELECT COUNT(*) AS cnt FROM ProfileSettings').first();
   if (existing && existing.cnt > 0) return;
 
@@ -145,35 +157,41 @@ export async function ensureTablesAndSeed(db) {
       now
     ),
     db.prepare(
-      `INSERT INTO Projects (Title, Slug, ShortDescription, TechStack, LiveDemoUrl, GithubUrl, IsFeatured, DisplayOrder, CreatedAt)
-       VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?)`
+      `INSERT INTO Projects (Title, Slug, ShortDescription, DetailedDescription, Highlights, TechStack, LiveDemoUrl, GithubUrl, IsFeatured, DisplayOrder, CreatedAt)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?)`
     ).bind(
       'SpringFlower — ASP.NET MVC 5 E-Commerce Platform',
       'springflower-ecommerce',
       'Full-stack flower commerce platform with catalog, cart, checkout, order tracking and an admin back-office. Built on a normalized SQL Server schema with EF6 Code First.',
+      'SpringFlower is an end-to-end e-commerce web application built for boutique flower shops. It covers product browsing with category & price filtering, persistent shopping cart, multi-step checkout, real-time order status tracking, and a full-featured admin portal for inventory and order management.\n\nDesigned with a clean 3-layer architecture (Domain, Data Access via EF6 Code First, and MVC Presentation) to keep business rules isolated and maintainable.',
+      'Normalized SQL Server schema with indexed product & order queries\nRole-based admin dashboard for catalog, orders, and revenue tracking\nResponsive dark/light storefront UI with AJAX cart updates\nTransactional checkout flow preventing overselling on concurrent orders',
       'C#, ASP.NET MVC 5, Entity Framework 6, SQL Server, Tailwind CSS, JavaScript',
       'https://springflower.demo.nhatthuy.dev',
       'https://github.com/nhatthuy-dev/springflower',
       now
     ),
     db.prepare(
-      `INSERT INTO Projects (Title, Slug, ShortDescription, TechStack, LiveDemoUrl, GithubUrl, IsFeatured, DisplayOrder, CreatedAt)
-       VALUES (?, ?, ?, ?, '', ?, 0, 2, ?)`
+      `INSERT INTO Projects (Title, Slug, ShortDescription, DetailedDescription, Highlights, TechStack, LiveDemoUrl, GithubUrl, IsFeatured, DisplayOrder, CreatedAt)
+       VALUES (?, ?, ?, ?, ?, ?, '', ?, 0, 2, ?)`
     ).bind(
       'InventorySync — Warehouse API',
       'inventory-sync-api',
       'RESTful inventory service with role-based access, optimistic concurrency and scheduled reconciliation jobs.',
+      'InventorySync provides a reliable REST API backbone for multi-warehouse stock operations. It handles inbound shipments, stock transfers, low-stock alerts, and audit logging with strict concurrency control.\n\nBuilt to eliminate stock drift between point-of-sale terminals and central warehouse ledgers.',
+      'Optimistic concurrency using SQL Server RowVersion tokens\nRole-based JWT/claims authorization for staff and managers\nStructured request & error logging with Serilog\nScheduled background reconciliation jobs for ledger consistency',
       'C#, Web API 2, EF6, SQL Server, Serilog',
       'https://github.com/nhatthuy-dev/inventorysync',
       now
     ),
     db.prepare(
-      `INSERT INTO Projects (Title, Slug, ShortDescription, TechStack, LiveDemoUrl, GithubUrl, IsFeatured, DisplayOrder, CreatedAt)
-       VALUES (?, ?, ?, ?, '', ?, 0, 3, ?)`
+      `INSERT INTO Projects (Title, Slug, ShortDescription, DetailedDescription, Highlights, TechStack, LiveDemoUrl, GithubUrl, IsFeatured, DisplayOrder, CreatedAt)
+       VALUES (?, ?, ?, ?, ?, ?, '', ?, 0, 3, ?)`
     ).bind(
       'DevMetrics — Engineering Dashboard',
       'devmetrics',
       'Lightweight analytics dashboard that aggregates GitHub + CI signals into a single monochrome ops view.',
+      'DevMetrics consolidates pull request velocity, build pass rates, and deployment frequency into a fast, distraction-free engineering dashboard.\n\nDesigned for small engineering teams who want instant visibility into delivery health without heavy enterprise BI tooling.',
+      'Aggregates GitHub webhooks and CI pipeline metrics into SQL Server\nInteractive trend charts built with Chart.js\nFast server-rendered views with clean monochrome Tailwind UI\nConfigurable team & repository filters with zero clutter',
       'C#, ASP.NET MVC 5, SQL Server, Tailwind CSS, Chart.js',
       'https://github.com/nhatthuy-dev/devmetrics',
       now

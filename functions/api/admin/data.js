@@ -77,15 +77,41 @@ export async function onRequestPost({ request, env }) {
     const slug = slugify(data.Slug || title);
     if (id > 0) {
       await env.DB.prepare(
-        `UPDATE Projects SET Title=?, Slug=?, ShortDescription=?, TechStack=?, LiveDemoUrl=?, GithubUrl=?, IsFeatured=?, DisplayOrder=? WHERE Id=?`
+        `UPDATE Projects SET Title=?, Slug=?, ShortDescription=?, DetailedDescription=?, Highlights=?, TechStack=?, LiveDemoUrl=?, GithubUrl=?, ThumbnailUrl=?, IsFeatured=?, DisplayOrder=? WHERE Id=?`
       )
-        .bind(title, slug, data.ShortDescription || '', data.TechStack || '', data.LiveDemoUrl || '', data.GithubUrl || '', data.IsFeatured ? 1 : 0, Number(data.DisplayOrder || 0), id)
+        .bind(
+          title,
+          slug,
+          data.ShortDescription || '',
+          data.DetailedDescription || '',
+          data.Highlights || '',
+          data.TechStack || '',
+          data.LiveDemoUrl || '',
+          data.GithubUrl || '',
+          (data.ThumbnailUrl || '').trim(),
+          data.IsFeatured ? 1 : 0,
+          Number(data.DisplayOrder || 0),
+          id
+        )
         .run();
     } else {
       await env.DB.prepare(
-        `INSERT INTO Projects (Title, Slug, ShortDescription, TechStack, LiveDemoUrl, GithubUrl, IsFeatured, DisplayOrder, CreatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO Projects (Title, Slug, ShortDescription, DetailedDescription, Highlights, TechStack, LiveDemoUrl, GithubUrl, ThumbnailUrl, IsFeatured, DisplayOrder, CreatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
-        .bind(title, slug, data.ShortDescription || '', data.TechStack || '', data.LiveDemoUrl || '', data.GithubUrl || '', data.IsFeatured ? 1 : 0, Number(data.DisplayOrder || 0), new Date().toISOString())
+        .bind(
+          title,
+          slug,
+          data.ShortDescription || '',
+          data.DetailedDescription || '',
+          data.Highlights || '',
+          data.TechStack || '',
+          data.LiveDemoUrl || '',
+          data.GithubUrl || '',
+          (data.ThumbnailUrl || '').trim(),
+          data.IsFeatured ? 1 : 0,
+          Number(data.DisplayOrder || 0),
+          new Date().toISOString()
+        )
         .run();
     }
     return jsonResponse({ ok: true });

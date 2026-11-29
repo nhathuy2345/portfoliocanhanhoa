@@ -20,6 +20,219 @@
             border: 1px solid rgba(255,255,255,0.10);
         }
         .pill { font-family: 'JetBrains Mono', monospace; }
+
+        /* ── Project Card & Detail Modal ───────────────────────────────── */
+        .project-card-clickable { cursor: pointer; }
+        .project-card-clickable:focus-visible {
+            outline: 2px solid #10B981;
+            outline-offset: 2px;
+        }
+        .pm-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(5, 5, 8, 0.78);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .pm-overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .pm-dialog {
+            width: 100%;
+            max-width: 740px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 1.25rem;
+            background: #101014;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.85), 0 0 60px -24px rgba(16, 185, 129, 0.35);
+            transform: translateY(12px) scale(0.985);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .pm-overlay.is-open .pm-dialog {
+            transform: translateY(0) scale(1);
+        }
+        .pm-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.5rem 1.75rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .pm-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+        .pm-close {
+            flex-shrink: 0;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.65rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.03);
+            color: #A1A1AA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .pm-close:hover {
+            color: #F4F4F5;
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .pm-body {
+            padding: 1.5rem 1.75rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .pm-body::-webkit-scrollbar { width: 6px; }
+        .pm-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+        }
+        .pm-thumb-wrap {
+            border-radius: 0.85rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #0A0A0C;
+        }
+        .pm-thumb {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+        .pm-section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #10B981;
+            margin-bottom: 0.6rem;
+        }
+        .pm-description {
+            font-size: 0.94rem;
+            line-height: 1.75;
+            color: #D4D4D8;
+            white-space: pre-line;
+        }
+        .pm-highlights {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+        .pm-highlights li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            border-radius: 0.65rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #E4E4E7;
+        }
+        .pm-highlights li::before {
+            content: '✓';
+            flex-shrink: 0;
+            color: #10B981;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+        .pm-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.75rem 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .pm-actions, .pm-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .pm-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1rem;
+            border-radius: 0.6rem;
+            background: #10B981;
+            color: #0A0A0C;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+        .pm-btn-primary:hover { background: #34D399; }
+        .pm-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.95rem;
+            border-radius: 0.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.03);
+            color: #E4E4E7;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .pm-btn-secondary:hover {
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #10B981;
+        }
+        .pm-nav-btn {
+            padding: 0.45rem 0.75rem;
+            border-radius: 0.55rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: #A1A1AA;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .pm-nav-btn:hover:not(:disabled) {
+            color: #F4F4F5;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .pm-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        @media (max-width: 640px) {
+            .pm-header, .pm-body, .pm-footer { padding-left: 1.15rem; padding-right: 1.15rem; }
+        }
     </style>
 </head>
 <body class="bg-ink text-zinc-100 font-sans antialiased">
@@ -251,6 +464,52 @@
         </div>
     </aside>
 
+    <!-- ══════════════════════════════════════ PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="pm-overlay" role="dialog" aria-modal="true" aria-labelledby="pm-title" aria-hidden="true">
+        <div class="pm-dialog" onclick="event.stopPropagation()">
+            <div class="pm-header">
+                <div class="min-w-0 flex-1">
+                    <div class="pm-meta">
+                        <span id="pm-featured" class="pill hidden rounded border border-accent/30 bg-accent/10 px-2 py-0.5 text-[10px] uppercase tracking-widest text-accent">Featured</span>
+                        <span id="pm-slug" class="pill rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-zinc-400"></span>
+                        <span id="pm-index" class="pill text-[11px] text-zinc-500"></span>
+                    </div>
+                    <h3 id="pm-title" class="text-xl font-bold tracking-tight text-zinc-50 sm:text-2xl"></h3>
+                </div>
+                <button type="button" id="pm-close" class="pm-close" aria-label="Close project details" title="Close (Esc)">✕</button>
+            </div>
+
+            <div class="pm-body">
+                <div id="pm-thumb-wrap" class="pm-thumb-wrap hidden">
+                    <img id="pm-thumb" class="pm-thumb" alt="Project preview" />
+                </div>
+
+                <div>
+                    <p class="pm-section-label">Overview</p>
+                    <p id="pm-description" class="pm-description"></p>
+                </div>
+
+                <div id="pm-highlights-wrap" class="hidden">
+                    <p class="pm-section-label">Key Highlights</p>
+                    <ul id="pm-highlights" class="pm-highlights"></ul>
+                </div>
+
+                <div id="pm-stack-wrap">
+                    <p class="pm-section-label">Tech Stack</p>
+                    <div id="pm-stack" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="pm-footer">
+                <div id="pm-actions" class="pm-actions"></div>
+                <div class="pm-nav">
+                    <button type="button" id="pm-prev" class="pm-nav-btn">← Prev</button>
+                    <button type="button" id="pm-next" class="pm-nav-btn">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
     <script src="https://w.soundcloud.com/player/api.js"></script>
     <script>
@@ -392,22 +651,33 @@
 
         // Projects
         var projects = data.projects || [];
+        window._portfolioProjects = projects;
         document.getElementById('projects-count').textContent = projects.length + ' entries';
-        document.getElementById('projects-grid').innerHTML = projects.map(function (proj) {
+        document.getElementById('projects-grid').innerHTML = projects.map(function (proj, idx) {
             var link = proj.LiveDemoUrl || proj.GithubUrl;
             var stack = (proj.TechStack || '').split(',').filter(function (x) { return x.trim(); }).map(function (t) {
                 return '<span class="pill rounded-md border border-white/10 px-2 py-1 text-[11px] text-zinc-400">' + esc(t.trim()) + '</span>';
             }).join('');
-            return '<article class="card group relative flex flex-col rounded-2xl p-7 transition duration-300 hover:border-accent/40 hover:shadow-[0_0_50px_-16px_rgba(16,185,129,0.55)] ' + (proj.IsFeatured ? 'md:col-span-2' : '') + '">'
+            return '<article role="button" tabindex="0" onclick="openProjectModal(' + idx + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openProjectModal(' + idx + ');}" class="card project-card-clickable group relative flex flex-col rounded-2xl p-7 transition duration-300 hover:border-accent/40 hover:shadow-[0_0_50px_-16px_rgba(16,185,129,0.55)] ' + (proj.IsFeatured ? 'md:col-span-2' : '') + '">'
                 + '<div class="flex items-start justify-between gap-4"><div>'
                 + (proj.IsFeatured ? '<span class="pill mb-2 inline-block rounded border border-accent/30 bg-accent/10 px-2 py-0.5 text-[10px] uppercase tracking-widest text-accent">Featured</span>' : '')
-                + '<h3 class="text-lg font-bold tracking-tight text-zinc-50">' + esc(proj.Title) + '</h3></div>'
-                + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition group-hover:border-accent/40 group-hover:text-accent"><span class="text-sm leading-none">↗</span></a>' : '')
+                + '<h3 class="text-lg font-bold tracking-tight text-zinc-50 transition group-hover:text-accent">' + esc(proj.Title) + '</h3></div>'
+                + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Open external link" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition group-hover:border-accent/40 group-hover:text-accent"><span class="text-sm leading-none">↗</span></a>' : '')
                 + '</div>'
                 + '<p class="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">' + esc(proj.ShortDescription) + '</p>'
-                + '<div class="mt-6 flex flex-wrap gap-2">' + stack + '</div>'
+                + '<div class="mt-6 flex flex-wrap items-center justify-between gap-3">'
+                + '<div class="flex flex-wrap gap-2">' + stack + '</div>'
+                + '<span class="pill ml-auto text-[11px] text-zinc-500 transition group-hover:text-accent">View details →</span>'
+                + '</div>'
                 + '</article>';
         }).join('');
+
+        // Open project modal if URL hash specifies #project=<slug>
+        if (window.location.hash && window.location.hash.indexOf('#project=') === 0) {
+            var targetSlug = decodeURIComponent(window.location.hash.slice(9));
+            var matchIdx = projects.findIndex(function (x) { return x.Slug === targetSlug; });
+            if (matchIdx !== -1) openProjectModal(matchIdx);
+        }
 
         // Experiences
         document.getElementById('exp-list').innerHTML = (data.experiences || []).map(function (e) {
@@ -481,6 +751,120 @@
             iconUp.style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
         });
     }
+
+    // ── Project Detail Modal ────────────────────────────────────────────────
+    var currentProjectIndex = -1;
+    var modalEl = document.getElementById('project-modal');
+    var pmCloseBtn = document.getElementById('pm-close');
+    var pmPrevBtn = document.getElementById('pm-prev');
+    var pmNextBtn = document.getElementById('pm-next');
+
+    function openProjectModal(index) {
+        var list = window._portfolioProjects || [];
+        if (index < 0 || index >= list.length) return;
+        currentProjectIndex = index;
+        var proj = list[index];
+
+        document.getElementById('pm-title').textContent = proj.Title || 'Untitled Project';
+        document.getElementById('pm-slug').textContent = '/' + (proj.Slug || 'project');
+        document.getElementById('pm-index').textContent =
+            String(index + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+
+        var featEl = document.getElementById('pm-featured');
+        featEl.classList.toggle('hidden', !proj.IsFeatured);
+
+        // Thumbnail
+        var thumbWrap = document.getElementById('pm-thumb-wrap');
+        var thumbImg = document.getElementById('pm-thumb');
+        if (proj.ThumbnailUrl && proj.ThumbnailUrl.trim()) {
+            thumbImg.src = proj.ThumbnailUrl.trim();
+            thumbImg.alt = proj.Title || 'Project preview';
+            thumbWrap.classList.remove('hidden');
+            thumbImg.onerror = function () { thumbWrap.classList.add('hidden'); };
+        } else {
+            thumbWrap.classList.add('hidden');
+            thumbImg.removeAttribute('src');
+        }
+
+        // Overview
+        var desc = (proj.DetailedDescription && proj.DetailedDescription.trim())
+            ? proj.DetailedDescription.trim()
+            : (proj.ShortDescription || 'No description available.');
+        document.getElementById('pm-description').textContent = desc;
+
+        // Highlights
+        var highlightsWrap = document.getElementById('pm-highlights-wrap');
+        var highlightsList = document.getElementById('pm-highlights');
+        var highlights = (proj.Highlights || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (highlights.length > 0) {
+            highlightsList.innerHTML = highlights.map(function (h) {
+                return '<li><span>' + esc(h) + '</span></li>';
+            }).join('');
+            highlightsWrap.classList.remove('hidden');
+        } else {
+            highlightsList.innerHTML = '';
+            highlightsWrap.classList.add('hidden');
+        }
+
+        // Tech Stack
+        var stackWrap = document.getElementById('pm-stack-wrap');
+        var stackEl = document.getElementById('pm-stack');
+        var stackItems = (proj.TechStack || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (stackItems.length > 0) {
+            stackEl.innerHTML = stackItems.map(function (t) {
+                return '<span class="pill rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-zinc-300">' + esc(t) + '</span>';
+            }).join('');
+            stackWrap.classList.remove('hidden');
+        } else {
+            stackWrap.classList.add('hidden');
+        }
+
+        // Actions
+        var actionsHtml = '';
+        if (proj.LiveDemoUrl && proj.LiveDemoUrl.trim()) {
+            actionsHtml += '<a href="' + esc(proj.LiveDemoUrl.trim()) + '" target="_blank" rel="noopener" class="pm-btn-primary">Live Demo <span>↗</span></a>';
+        }
+        if (proj.GithubUrl && proj.GithubUrl.trim()) {
+            actionsHtml += '<a href="' + esc(proj.GithubUrl.trim()) + '" target="_blank" rel="noopener" class="pm-btn-secondary">Source Code <span>↗</span></a>';
+        }
+        if (!actionsHtml) {
+            actionsHtml = '<span class="pill text-[11px] text-zinc-500">Private / Internal project</span>';
+        }
+        document.getElementById('pm-actions').innerHTML = actionsHtml;
+
+        pmPrevBtn.disabled = index <= 0;
+        pmNextBtn.disabled = index >= list.length - 1;
+
+        modalEl.classList.add('is-open');
+        modalEl.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        if (proj.Slug && history.replaceState) {
+            history.replaceState(null, '', '#project=' + encodeURIComponent(proj.Slug));
+        }
+    }
+
+    function closeProjectModal() {
+        if (!modalEl.classList.contains('is-open')) return;
+        modalEl.classList.remove('is-open');
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        currentProjectIndex = -1;
+        if (window.location.hash.indexOf('#project=') === 0 && history.replaceState) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+    }
+
+    modalEl.addEventListener('click', closeProjectModal);
+    pmCloseBtn.addEventListener('click', closeProjectModal);
+    pmPrevBtn.addEventListener('click', function () { openProjectModal(currentProjectIndex - 1); });
+    pmNextBtn.addEventListener('click', function () { openProjectModal(currentProjectIndex + 1); });
+    document.addEventListener('keydown', function (e) {
+        if (!modalEl.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeProjectModal();
+        else if (e.key === 'ArrowLeft') openProjectModal(currentProjectIndex - 1);
+        else if (e.key === 'ArrowRight') openProjectModal(currentProjectIndex + 1);
+    });
 
     loadPortfolio();
     </script>

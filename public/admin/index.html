@@ -158,9 +158,12 @@
                             <div><label class="lbl">Title</label><input name="Title" required class="inp" /></div>
                             <div><label class="lbl">Slug (optional)</label><input name="Slug" class="inp" /></div>
                             <div class="sm:col-span-2"><label class="lbl">Short Description</label><textarea name="ShortDescription" rows="2" class="inp resize-none"></textarea></div>
+                            <div class="sm:col-span-2"><label class="lbl">Detailed Description (shown in project detail view)</label><textarea name="DetailedDescription" rows="4" class="inp resize-y" placeholder="Full overview, architecture, and problem solved..."></textarea></div>
+                            <div class="sm:col-span-2"><label class="lbl">Key Highlights (one per line)</label><textarea name="Highlights" rows="3" class="inp resize-y" placeholder="Highlight 1&#10;Highlight 2&#10;Highlight 3"></textarea></div>
                             <div class="sm:col-span-2"><label class="lbl">Tech Stack (comma-separated)</label><input name="TechStack" class="inp" /></div>
                             <div><label class="lbl">Live Demo URL</label><input name="LiveDemoUrl" class="inp" /></div>
                             <div><label class="lbl">GitHub URL</label><input name="GithubUrl" class="inp" /></div>
+                            <div class="sm:col-span-2"><label class="lbl">Thumbnail / Preview Image URL (optional)</label><input name="ThumbnailUrl" class="inp" placeholder="https://..." /></div>
                             <div><label class="lbl">Display Order</label><input name="DisplayOrder" type="number" value="0" class="inp" /></div>
                             <div class="flex items-center gap-2 pt-5">
                                 <input type="checkbox" name="IsFeatured" id="chk-feat" class="h-4 w-4 accent-accent" />
@@ -324,8 +327,8 @@
         var proj = (state.projects || []).find(function (x) { return x.Id === id; });
         if (!proj) return;
         var f = document.getElementById('project-form');
-        ['Id', 'Title', 'Slug', 'ShortDescription', 'TechStack', 'LiveDemoUrl', 'GithubUrl', 'DisplayOrder'].forEach(function (k) {
-            f.elements[k].value = proj[k] || '';
+        ['Id', 'Title', 'Slug', 'ShortDescription', 'DetailedDescription', 'Highlights', 'TechStack', 'LiveDemoUrl', 'GithubUrl', 'ThumbnailUrl', 'DisplayOrder'].forEach(function (k) {
+            if (f.elements[k]) f.elements[k].value = proj[k] || '';
         });
         f.elements['IsFeatured'].checked = Boolean(proj.IsFeatured);
         window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS Projects (
     Title TEXT NOT NULL,
     Slug TEXT NOT NULL,
     ShortDescription TEXT,
+    DetailedDescription TEXT,
+    Highlights TEXT,
     TechStack TEXT,
     LiveDemoUrl TEXT,
     GithubUrl TEXT,
