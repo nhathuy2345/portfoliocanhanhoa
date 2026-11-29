@@ -8,4 +8,4 @@ compatibility_date = "2024-11-01"
 # [[d1_databases]]
 # binding = "DB"
 # database_name = "portfolio-db"
-# database_id = "YOUR_D1_DATABASE_ID"
+# database_id = "fe4d020f-29fb-4ed2-a000-a1c75d833dcc"
