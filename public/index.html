@@ -667,11 +667,11 @@
             var contentClass = hasThumb ? 'flex-1 flex flex-col h-full' : 'flex flex-col flex-1 w-full';
 
             // Khối Hình ảnh (Chỉ render nếu có ThumbnailUrl)
+                        // Khối Hình ảnh (Đã sửa lỗi CSS)
             var imgHtml = '';
             if (hasThumb) {
-                imgHtml = '<div class="w-full md:w-[260px] lg:w-[300px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-ink relative h-48 md:h-full min-h-[200px]">'
-                    + '<img src="' + esc(proj.ThumbnailUrl) + '" alt="' + esc(proj.Title) + '" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" onerror="this.parentElement.style.display=\'none\'">'
-                    + '<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>'
+                imgHtml = '<div class="w-full md:w-[260px] lg:w-[300px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#121419] h-48 md:h-auto md:min-h-[220px]">'
+                    + '<img src="' + esc(proj.ThumbnailUrl) + '" alt="' + esc(proj.Title) + '" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="this.style.display=\'none\'">'
                     + '</div>';
             }
 
